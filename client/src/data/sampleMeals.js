@@ -5,7 +5,7 @@ const sampleMeals = [
         calories: 620,
         protein: 48,
         carbs: 52,
-        fat: 14,
+        fat: 14
     },
     {
         id: 2,
@@ -13,7 +13,7 @@ const sampleMeals = [
         calories: 180,
         protein: 30,
         carbs: 8,
-        fat: 2,
+        fat: 2
     },
 ];
 

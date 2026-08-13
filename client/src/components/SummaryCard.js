@@ -4,34 +4,51 @@
  * ----------------------------------------------------------
  * Purpose:
  * Displays a single nutrition summary card on the dashboard.
- *
- * Props:
- * - title (string): Name of the metric (Calories, Protein...)
- * - value (number): Current value to display
- * - unit (string): Unit displayed after the value
- *
- * Used In:
- * App.js
- *
- * Author:
- * Jordan Brock
- *
- * Created:
- * Sprint 3
  * ==========================================================
  */
 
-function SummaryCard({ title, value, unit }) {
+import ProgressBar from "./ProgressBar";
+
+function SummaryCard({
+    title,
+    value,
+    unit = "",
+    icon,
+    goal
+}) {
+
     return (
         <div className="summary-card">
-            <h3>{title}</h3>
 
-            <h1>
-                {value}
-                <span>{unit}</span>
-            </h1>
+            {/* Card Header */}
+            <div className="summary-card-header">
+
+                <span className="summary-card-icon">
+                    {icon}
+                </span>
+
+                <h3>{title}</h3>
+
+            </div>
+
+            {/* Current Value */}
+            <div className="summary-card-value">
+                {value} {unit}
+            </div>
+
+            {/* Goal */}
+            <div className="summary-card-goal">
+                Goal: {goal} {unit}
+            </div>
+
+            {/* Progress */}
+            <ProgressBar
+                value={value}
+                goal={goal}
+                unit={unit}
+            />
+
         </div>
-
     );
 }
 
